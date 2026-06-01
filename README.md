@@ -1,0 +1,49 @@
+# Autonomous Multi-Agent Research Report Generator
+
+A Gradio-based Hugging Face Spaces app that generates research reports using an autonomous multi-agent workflow.
+
+The app asks clarification questions, performs web research, writes a Markdown report, evaluates the report with multiple models, lets a supervisor agent decide whether to finalize, rewrite, or research more, and allows the user to export the report as PDF or DOCX.
+
+---
+
+## Features
+
+- Chat-based Gradio interface
+- Small-talk and help-question handling
+- Clarifier Agent asks 3–4 questions one by one
+- Planner Agent creates a structured research plan
+- Research Agent searches the web using Tavily, Brave Search, or SerpAPI
+- Writer Agent creates a Markdown report
+- Evaluator Manager runs multiple evaluators:
+  - OpenAI evaluator
+  - Gemini evaluator
+  - optional Claude evaluator
+- Supervisor Agent decides:
+  - finalize
+  - rewrite
+  - research more
+- Automatic retry/rewrite/research cycles
+- Stops when confidence is high enough or max cycles are reached
+- Markdown report displayed in the right-side panel
+- PDF and DOCX export
+- Optional SendGrid email backend through Email Manager Agents
+- Hugging Face Spaces compatible
+
+---
+
+## Project Structure
+
+```text
+autonomous-report-agents/
+├── app.py
+├── requirements.txt
+├── README.md
+├── .env.example
+└── src/
+    ├── __init__.py
+    ├── agents.py
+    ├── config.py
+    ├── prompts.py
+    ├── search_tools.py
+    ├── exports.py
+    └── email_manager.py
